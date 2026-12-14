@@ -1,7 +1,9 @@
 "use client";
 
+import { useQuietMotion } from "@/lib/useQuietMotion";
+
 import { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import Reveal from "@/components/Reveal";
 import SectionLabel from "@/components/SectionLabel";
 import { EXPO, POP } from "@/lib/motion";
@@ -28,7 +30,7 @@ const CARDS = [
 ];
 
 export default function WhatWeDo() {
-  const reduced = useReducedMotion();
+  const reduced = useQuietMotion();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-18% 0px" });
   const show = reduced || inView;

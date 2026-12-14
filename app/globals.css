@@ -475,7 +475,7 @@ body:has(.rf-cinema[open]){overflow:hidden}
  .rf-lead p{font-size:17px;line-height:1.45}
  .rf-object{margin-top:5px;width:min(100%,390px)}
  .rf-hero h1{margin-block:18px}
- .rf-systems .marquee-mask{margin-inline:-22px}
+ 
  .rf-actions button{font-size:14px}.rf-actions button span{width:31px;height:31px}
  .rf-system-title{font-size:10px;letter-spacing:.08em}.rf-belt span{font-size:16px}
  .rf-stage{padding-top:108px}
@@ -486,4 +486,109 @@ body:has(.rf-cinema[open]){overflow:hidden}
  .rf-overline{letter-spacing:0}
 }
 @media(max-height:520px){.rf-cinema button{top:8px;right:8px;z-index:1}}
-@media(prefers-reduced-motion:reduce){.rf-belt,.rf-object img,.rf-pulse{animation:none}.rf-belt{width:auto;overflow:auto}}
+@media(prefers-reduced-motion:reduce){.rf-belt,.rf-object img,.rf-pulse{animation:none}}
+
+/* The header and directory index share one offset, including on rotation. */
+:root { --nav-height:82px; scroll-padding-top:calc(var(--nav-height) + 16px) }
+header.fixed>.wrap { height:var(--nav-height) }
+.rf-subnav { top:var(--nav-height) }
+.rf-entry { scroll-margin-top:68px }
+.rf-jump { display:none }
+.rf-menu { background:#090b16; padding-bottom:calc(40px + env(safe-area-inset-bottom)) }
+html:has(.rf-menu),html:has(.rf-cinema[open]) { overflow:hidden }
+.rf-tool, .rf-calc, .rf-calc>* { min-width:0 }
+.rf-calc { grid-template-columns:minmax(0,1fr) }
+@media(min-width:900px) {
+  .rf-calc { grid-template-columns:minmax(0,5fr) minmax(0,6fr) }
+  .rf-calc .rf-total { font-size:clamp(48px,5.4vw,78px)!important }
+}
+@media(max-width:800px) { :root { --nav-height:68px } }
+
+/* Keep mobile scrolling on one axis. No duplicate content or moving masks. */
+@media(max-width:1023px),(pointer:coarse),(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto }
+  header.fixed { background:#090b16; -webkit-backdrop-filter:none; backdrop-filter:none }
+  .rf-subnav nav { display:flex; align-items:center; min-height:60px }
+  .rf-jump {
+    display:block; width:100%; min-width:0; min-height:44px; font-size:16px;
+    font-weight:600; color:var(--color-ink); border:1px solid var(--color-line);
+    background-color:white; border-radius:12px; padding:8px 12px;
+  }
+  .rf-subnav ul { display:none }
+  .rf-entry { scroll-margin-top:44px }
+  .rf-entry .truncate { white-space:normal; overflow-wrap:anywhere }
+  .rf-object img,.rf-pulse,.ripple,.caret,.rf-belt,.animate-marquee-slow { animation:none }
+  .rf-pulse,.ripple { display:none }
+  .rf-orb { outline:1px solid #5a5aff33; outline-offset:25px }
+  .rf-orb>span { display:none }
+  .rf-object:before,.rf-object:after { filter:none }
+  .rf-object:after { background:radial-gradient(ellipse,#020310,transparent 70%) }
+  .rf-traces { overflow:hidden; mask-image:none }
+  .rf-menu { overscroll-behavior:contain }
+  #assessment input,#assessment textarea { scroll-margin-block:20px }
+  .rf-reveal, .rf-directory>div:first-child, .rf-directory>.wrap>*,
+  .rf-directory li, #what article, #who article, #who article span,
+  #pricing dl>div, #assessment h2,.rf-entry li {
+    opacity:1!important; transform:none!important; filter:none!important; clip-path:none!important
+  }
+  .lift:hover,#what article:hover img,.cta:hover { transform:none }
+  .rf-illustration img { filter:none }
+  .marquee-mask { mask-image:none; -webkit-mask-image:none; overflow:visible }
+  .rf-belt,.rf-belt>div,.rf-belt span { width:auto; min-width:0 }
+  .rf-belt>div[aria-hidden=true],.rf-requests [aria-hidden=true],.rf-requests svg { display:none }
+  .rf-belt>div {
+    display:grid; padding:0; flex:1; grid-template-columns:repeat(5,minmax(0,1fr));
+    column-gap:12px; row-gap:18px
+  }
+  .rf-belt span { font-size:15px; gap:8px; line-height:1.35; overflow-wrap:anywhere }
+  .rf-belt svg { width:18px; height:18px; flex:none }
+  .rf-requests { width:100%; max-width:1320px; padding-inline:clamp(22px,5vw,64px); margin:auto }
+  .rf-requests .animate-marquee-slow {
+    width:auto; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:0
+  }
+  .rf-requests .animate-marquee-slow>div {
+    width:auto; min-width:0; padding:18px; gap:9px; border-radius:16px
+  }
+  .rf-requests p { font-size:17px }
+  .rf-calc .range { height:36px; touch-action:pan-y }
+}
+@media(max-width:899px) {
+  .rf-belt>div { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:530px; margin:auto }
+  .rf-calc .rf-total { font-size:clamp(34px,10vw,64px)!important }
+}
+@media(max-width:639px) {
+  .rf-requests .animate-marquee-slow { grid-template-columns:1fr; gap:0 }
+  .rf-requests .animate-marquee-slow>div {
+    border:0; border-top:1px solid #ffffff20; border-radius:0; background:none; padding:16px 0;
+    flex-direction:row; align-items:baseline; gap:16px
+  }
+  .rf-requests .animate-marquee-slow>div>div { flex:none }
+  .rf-sheet-title { padding:14px 74px 14px 15px }
+  .rf-sheet-title>div { display:none }
+  .rf-tool .truncate { white-space:normal; overflow:visible; overflow-wrap:anywhere }
+  .rf-tool-row { padding:12px; gap:8px }
+  .rf-tool-row>div:last-child { white-space:normal; flex:none; max-width:40%; text-align:center }
+  .rf-tool .mt-auto>span { display:none }
+  .rf-calc>div { padding:24px 18px; gap:24px }
+  .rf-hours>div { padding:14px 10px }
+  .rf-hours>div>div:first-child { font-size:clamp(26px,8.3vw,36px) }
+  .rf-calc .cta,.rf-directory .cta { padding:14px 16px; font-size:16px }
+  .rf-calc label>span:first-child { gap:8px }
+  .rf-calc label>span:first-child>span:first-child { font-size:17px }
+  #builders .grid-cols-2>div { padding-inline:12px; overflow-wrap:anywhere }
+  .rf-menu nav a { font-size:27px; padding-block:16px }
+  .rf-directory h1 { font-size:clamp(38px,11vw,50px)!important }
+  .rf-directory-object { margin-bottom:0 }
+  .rf-entry .label { flex-wrap:wrap; gap:8px }
+  .rf-entry .label>span { flex-shrink:1; overflow-wrap:anywhere }
+}
+@media(max-width:380px) {
+  .rf-belt span { font-size:14px; gap:6px }
+  .rf-belt svg { width:16px; height:16px }
+  .rf-belt>div { grid-template-columns:minmax(0,1fr) auto; column-gap:8px }
+  .rf-overline { text-wrap:balance }
+  .rf-calc .rf-total { font-size:10vw!important }
+  #why .rounded-\[28px\] { padding-inline:20px }
+  .rf-actions { row-gap:12px }
+  .rf-menu .cta { font-size:16px; padding-inline:15px }
+}

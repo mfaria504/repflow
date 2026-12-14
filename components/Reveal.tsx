@@ -1,6 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useQuietMotion } from "@/lib/useQuietMotion";
+
+import { motion } from "framer-motion";
 import { EXPO } from "@/lib/motion";
 
 type From = "up" | "left" | "right" | "rise";
@@ -23,20 +25,18 @@ export default function Reveal({
   className?: string;
   from?: From;
 }) {
-  const reduced = useReducedMotion();
-  if (reduced) {
-    return <div className={className}>{children}</div>;
-  }
+  const reduced = useQuietMotion();
+
   return (
     <motion.div
-      className={className}
+      className={`rf-reveal ${className ?? ""}`}
       style={
-        from === "rise"
+        !reduced && from === "rise"
           ? { transformOrigin: "50% 100%", transformPerspective: 1400 }
           : undefined
       }
-      initial={INITIAL[from]}
-      whileInView={{ opacity: 1, x: 0, y: 0, rotateX: 0, filter: "blur(0px)" }}
+      initial={reduced ? false : INITIAL[from]}
+      whileInView={reduced ? undefined : { opacity: 1, x: 0, y: 0, rotateX: 0, filter: "blur(0px)" }}
       viewport={{ once: true, margin: "-10% 0px" }}
       transition={{ duration: 1.1, ease: EXPO, delay }}
     >

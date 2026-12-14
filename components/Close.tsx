@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useQuietMotion } from "@/lib/useQuietMotion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import Eye from "@/components/Eye";
 import Reveal from "@/components/Reveal";
@@ -29,7 +30,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 
 export default function Close() {
   const [status, setStatus] = useState<Status>("idle");
-  const reduced = useReducedMotion();
+  const reduced = useQuietMotion();
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();

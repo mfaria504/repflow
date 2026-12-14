@@ -1,6 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useQuietMotion } from "@/lib/useQuietMotion";
+
+import { motion } from "framer-motion";
 
 type Tone = "paper" | "dark" | "cobalt";
 
@@ -23,7 +25,7 @@ export default function SectionLabel({
   fig?: string;
   tone?: Tone;
 }) {
-  const reduced = useReducedMotion();
+  const reduced = useQuietMotion();
   const t = TONES[tone];
   return (
     <div className={`label flex items-center gap-4 ${t.text}`}>

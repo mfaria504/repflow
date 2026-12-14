@@ -1,8 +1,10 @@
 "use client";
 
+import { useQuietMotion } from "@/lib/useQuietMotion";
+
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { animate, useReducedMotion } from "framer-motion";
+import { animate } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import SectionLabel from "@/components/SectionLabel";
@@ -15,7 +17,7 @@ const WORK_HOURS = 2080;
 const RECOVERED = 0.5;
 
 function Count({ value, format }: { value: number; format: (n: number) => string }) {
-  const reduced = useReducedMotion();
+  const reduced = useQuietMotion();
   const ref = useRef<HTMLSpanElement>(null);
   const prev = useRef(value);
 
@@ -75,7 +77,7 @@ function Slider({
         <span className="font-display text-[19px] font-semibold tracking-[-0.01em] text-ink">
           {label}
         </span>
-        <span className="tabular font-mono text-[15px] font-medium text-cobalt-ink">
+        <span className="tabular shrink-0 font-mono text-[15px] font-medium text-cobalt-ink">
           {display}
         </span>
       </span>
@@ -127,7 +129,7 @@ export default function Worth() {
         </div>
 
         <Reveal from="rise">
-          <div className="grid overflow-clip rounded-[32px] border border-line bg-safety shadow-[0_1px_2px_rgba(34,38,43,0.04),0_32px_72px_rgba(34,38,43,0.1)] min-[900px]:grid-cols-[5fr_6fr]">
+          <div className="rf-calc grid overflow-clip rounded-[32px] border border-line bg-safety shadow-[0_1px_2px_rgba(34,38,43,0.04),0_32px_72px_rgba(34,38,43,0.1)] min-[900px]:grid-cols-[5fr_6fr]">
             <div className="flex flex-col gap-9 p-7 sm:p-10">
               <div className="label text-mute">Three numbers you already know</div>
               <Slider
@@ -166,7 +168,7 @@ export default function Worth() {
               <div className="relative flex flex-col gap-3">
                 <div className="label text-lilac">What friction costs you today</div>
                 <div
-                  className="font-display font-bold leading-none tracking-[-0.045em] text-safety"
+                  className="rf-total font-display font-bold leading-none tracking-[-0.045em] text-safety"
                   style={{ fontSize: "clamp(52px, 7.4vw, 88px)" }}
                 >
                   <Count value={friction} format={money} />
@@ -176,7 +178,7 @@ export default function Worth() {
                 </div>
               </div>
 
-              <div className="relative grid grid-cols-2 gap-px overflow-hidden rounded-[20px] border border-white/10 bg-white/10">
+              <div className="rf-hours relative grid grid-cols-2 gap-px overflow-hidden rounded-[20px] border border-white/10 bg-white/10">
                 <div className="flex flex-col gap-2 bg-midnight p-5 sm:p-6">
                   <div className="font-display text-[40px] font-bold leading-none tracking-[-0.03em] text-safety">
                     <Count value={lostHours} format={whole} />

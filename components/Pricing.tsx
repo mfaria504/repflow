@@ -1,7 +1,9 @@
 "use client";
 
+import { useQuietMotion } from "@/lib/useQuietMotion";
+
 import { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import Reveal from "@/components/Reveal";
 import SectionLabel from "@/components/SectionLabel";
 import { EXPO, POP } from "@/lib/motion";
@@ -13,7 +15,7 @@ const ROWS = [
 ];
 
 export default function Pricing() {
-  const reduced = useReducedMotion();
+  const reduced = useQuietMotion();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-20% 0px" });
   const show = reduced || inView;

@@ -1,13 +1,12 @@
 "use client";
 
+import { useQuietMotion } from "@/lib/useQuietMotion";
+
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   motion,
   useInView,
-  useReducedMotion,
-  useScroll,
-  useTransform,
 } from "framer-motion";
 import { ArrowDown, ArrowRight } from "lucide-react";
 
@@ -40,32 +39,56 @@ function SubNav({ items }: { items: DirectoryEntry[] }) {
   const listRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) setActive(e.target.id);
-        }
-      },
-      { rootMargin: "-35% 0px -55% 0px" },
-    );
-    for (const item of items) {
-      const el = document.getElementById(item.slug);
-      if (el) observer.observe(el);
+    const sections = items.map(({ slug }) => document.getElementById(slug));
+    let frame = 0;
+    function sync() {
+      frame = 0;
+      const anchor = Math.min(window.innerHeight * 0.6, 190);
+      let current = items[0]?.slug;
+      for (const section of sections) {
+        if (!section || section.getBoundingClientRect().top > anchor) break;
+        current = section.id;
+      }
+      setActive(current);
     }
-    return () => observer.disconnect();
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(sync);
+    }
+    sync();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
   }, [items]);
 
-  // Keep the active chip in view on narrow screens.
   useEffect(() => {
     const list = listRef.current;
     const chip = list?.querySelector<HTMLElement>('[aria-current="true"]');
-    if (!list || !chip) return;
-    list.scrollTo({ left: chip.offsetLeft - 24, behavior: "smooth" });
+    if (!list || !chip || !list.clientWidth) return;
+    if (chip.offsetLeft < list.scrollLeft ||
+        chip.offsetLeft + chip.offsetWidth > list.scrollLeft + list.clientWidth) {
+      list.scrollLeft = chip.offsetLeft - 16;
+    }
   }, [active]);
 
   return (
-    <div className="sticky top-[72px] z-30 border-b border-[#d9d5ca] bg-paper/85 backdrop-blur-xl backdrop-saturate-150">
+    <div className="rf-subnav sticky z-30 border-b border-line bg-paper">
       <nav aria-label="On this page" className="wrap">
+        <select
+          className="rf-jump"
+          aria-label="Jump to section"
+          value={active}
+          onChange={event => {
+            const id = event.currentTarget.value;
+            if (window.location.hash !== "#" + id) window.location.hash = id;
+            else document.getElementById(id)?.scrollIntoView();
+          }}
+        >
+          {items.map(item => <option key={item.slug} value={item.slug}>{item.label}</option>)}
+        </select>
         <ul
           ref={listRef}
           className="relative -mx-1 flex gap-1 overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -108,7 +131,7 @@ function Sheet({
   title: string;
   foot: string;
 }) {
-  const reduced = useReducedMotion();
+  const reduced = useQuietMotion();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-18% 0px" });
   const show = reduced || inView;
@@ -122,13 +145,13 @@ function Sheet({
         animate={show ? { opacity: 1, y: 0, rotateX: 0 } : { opacity: 0, y: 56, rotateX: 14 }}
         transition={{ duration: 1.1, ease: EXPO }}
       >
-        <div className="flex items-center gap-3.5 border-b border-[#eeece6] px-5 py-4 pr-24">
+        <div className="rf-sheet-title flex items-center gap-3.5 border-b border-[#eeece6] px-5 py-4 pr-24">
           <div aria-hidden className="flex gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-[#e2dfd5]" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#e2dfd5]" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#e2dfd5]" />
           </div>
-          <span className="truncate font-mono text-xs uppercase tracking-[0.08em] text-mute">
+          <span className="wrap-anywhere font-mono text-xs uppercase tracking-[0.08em] text-mute">
             {title}
           </span>
         </div>
@@ -181,7 +204,7 @@ function Entry({
 }) {
   const flip = index % 2 === 1;
   return (
-    <section id={item.slug} className="scroll-mt-[136px] py-[clamp(56px,7vw,96px)]">
+    <section id={item.slug} className="rf-entry py-[clamp(56px,7vw,96px)]">
       <div className="wrap grid grid-cols-[minmax(0,1fr)] items-center gap-x-[clamp(40px,7vw,96px)] gap-y-12 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className={`flex min-w-0 flex-col gap-6 ${flip ? "min-[900px]:order-2" : ""}`}>
           <Reveal>
@@ -271,9 +294,7 @@ export default function Directory({
   kind: "services" | "industries";
 }) {
   const items = kind === "services" ? SERVICES : INDUSTRIES;
-  const reduced = useReducedMotion();
-  const { scrollY } = useScroll();
-  const markY = useTransform(scrollY, [0, 800], [0, 160]);
+  const reduced = useQuietMotion();
 
   const enter = (delay: number) =>
     reduced
@@ -290,7 +311,6 @@ export default function Directory({
         <motion.div
           aria-hidden
           className="rf-directory-object"
-          style={reduced ? undefined : { y: markY }}
           initial={reduced ? false : { opacity: 0, scale: 0.86 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.8, ease: EXPO, delay: 0.1 }}
