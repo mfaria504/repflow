@@ -95,14 +95,14 @@ export default function Builders() {
             </div>
           </Reveal>
         </div>
-        <div className="marquee-mask overflow-hidden">
+        <div className="rf-requests marquee-mask overflow-hidden">
           <div className="flex w-max animate-marquee-slow gap-4 pr-4">
             {[0, 1].map((dup) =>
               REQUESTS.map((r, i) => (
                 <div
                   key={`${dup}-${r}`}
                   aria-hidden={dup === 1}
-                  className="flex w-[320px] shrink-0 flex-col gap-4 rounded-[20px] border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm"
+                  className="flex w-[320px] shrink-0 flex-col gap-4 rounded-[20px] border border-white/10 bg-white/[0.04] p-6"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-xs tracking-[0.14em] text-lilac tabular">

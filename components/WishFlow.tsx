@@ -1,12 +1,13 @@
 "use client";
 
+import { useQuietMotion } from "@/lib/useQuietMotion";
+
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AnimatePresence,
   motion,
   useInView,
-  useReducedMotion,
 } from "framer-motion";
 import Reveal from "@/components/Reveal";
 import SectionLabel from "@/components/SectionLabel";
@@ -75,7 +76,7 @@ const BUBBLE_BASE =
 const BUBBLE_IDLE =
   "border border-line bg-safety shadow-[0_1px_2px_rgba(34,38,43,0.04),0_8px_24px_rgba(34,38,43,0.05)] hover:-translate-y-0.5 hover:border-[#b9b5ff]";
 const BUBBLE_ON =
-  "border-[1.5px] border-cobalt bg-white shadow-[0_8px_24px_rgba(90,90,255,0.16),0_1px_2px_rgba(90,90,255,0.1)]";
+  "border border-cobalt bg-white shadow-[0_8px_24px_rgba(90,90,255,0.16),0_1px_2px_rgba(90,90,255,0.1)]";
 
 function BubbleText({ wish, who, on }: { wish: string; who: string; on: boolean }) {
   return (
@@ -109,7 +110,7 @@ function OpenWish() {
 
 function Orb() {
   return (
-    <div className="relative h-[200px] w-[200px]">
+    <div className="rf-orb relative h-[200px] w-[200px]">
       <span aria-hidden className="absolute -inset-7 rounded-full border border-cobalt/20" />
       <span aria-hidden className="ripple absolute inset-0 rounded-full border-[1.5px] border-cobalt/60" />
       <span aria-hidden className="ripple ripple-2 absolute inset-0 rounded-full border-[1.5px] border-cobalt/60" />
@@ -130,9 +131,9 @@ function Orb() {
 }
 
 function ToolWindow({ tool }: { tool: Tool }) {
-  const reduced = useReducedMotion();
+  const reduced = useQuietMotion();
   return (
-    <div className="flex h-[312px] w-full flex-col overflow-hidden rounded-[20px] bg-white shadow-[0_32px_64px_rgba(34,38,43,0.14),0_2px_8px_rgba(34,38,43,0.06)]">
+    <div className="rf-tool flex min-h-[312px] w-full flex-col overflow-hidden rounded-[20px] bg-white shadow-[0_32px_64px_rgba(34,38,43,0.14),0_2px_8px_rgba(34,38,43,0.06)]">
       <div className="flex items-center gap-3.5 border-b border-[#eeece6] px-5 py-4">
         <div aria-hidden className="flex gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-[#e2dfd5]" />
@@ -162,7 +163,7 @@ function ToolWindow({ tool }: { tool: Tool }) {
           {tool.rows.map((row, i) => (
             <motion.div
               key={row.name}
-              className="flex items-center justify-between gap-3 border-b border-[#f1efea] px-5 py-4"
+              className="rf-tool-row flex items-center justify-between gap-3 border-b border-[#f1efea] px-5 py-3"
               initial={reduced ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: EXPO, delay: 0.04 + i * 0.07 }}
@@ -185,7 +186,7 @@ function ToolWindow({ tool }: { tool: Tool }) {
               </motion.div>
             </motion.div>
           ))}
-          <div className="mt-auto flex items-center justify-between gap-2 bg-[#f7f6f2] px-5 py-4">
+          <div className="mt-auto flex items-center justify-between gap-2 bg-[#f7f6f2] px-5 py-3">
             <div className="flex items-center gap-2">
               <span aria-hidden className="h-2 w-2 rounded-full bg-cobalt shadow-[0_0_0_3px_rgba(90,90,255,0.18)]" />
               <span className="font-mono text-xs text-body">{tool.foot}</span>
@@ -199,7 +200,7 @@ function ToolWindow({ tool }: { tool: Tool }) {
 }
 
 function Toast({ tool }: { tool: Tool }) {
-  const reduced = useReducedMotion();
+  const reduced = useQuietMotion();
   return (
     <AnimatePresence mode="wait" initial={false}>
       <motion.div
@@ -234,7 +235,7 @@ const SLOTS = [
 ];
 
 export default function WishFlow() {
-  const reduced = useReducedMotion();
+  const reduced = useQuietMotion();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-20% 0px" });
   const visible = useInView(ref, { margin: "-10% 0px" });
@@ -244,8 +245,21 @@ export default function WishFlow() {
   // Cycle through the wishes on its own until someone picks one.
   useEffect(() => {
     if (touched || reduced || !visible) return;
-    const id = window.setInterval(() => setActive((a) => (a + 1) % TOOLS.length), 4200);
-    return () => window.clearInterval(id);
+    // Never switch the selected example while its result is several screens below.
+    const stacked = window.matchMedia("(max-width: 1159px)");
+    let id: number | undefined;
+    function updateCycle() {
+      window.clearInterval(id);
+      if (!stacked.matches) {
+        id = window.setInterval(() => setActive(a => (a + 1) % TOOLS.length), 4200);
+      }
+    }
+    updateCycle();
+    stacked.addEventListener("change", updateCycle);
+    return () => {
+      window.clearInterval(id);
+      stacked.removeEventListener("change", updateCycle);
+    };
   }, [touched, reduced, visible]);
 
   const pick = (i: number) => {
