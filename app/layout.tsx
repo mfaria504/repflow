@@ -23,13 +23,13 @@ const plexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://repflow.com"),
-  title: "RepFlow. The builder behind the scenes for rep agencies.",
+  title: "RepFlow | Order entry and commission checks for manufacturers’ reps",
   description:
-    "RepFlow builds the tools your sales and operations teams wish they had, connects them to the systems you already run, and keeps them working. Builders, not software, for manufacturers' rep agencies.",
+    "Custom tools to prepare orders, reconcile commissions and track direct sales alongside the systems your agency uses.",
   openGraph: {
-    title: "RepFlow. The builder behind the scenes for rep agencies.",
+    title: "RepFlow | Order entry and commission checks for manufacturers’ reps",
     description:
-      "Say what you wish you had. We build it, teach it, and keep it running.",
+      "Stop rekeying orders. Know what you’re owed.",
     url: "https://repflow.com",
     siteName: "RepFlow",
     type: "website",
