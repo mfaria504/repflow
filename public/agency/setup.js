@@ -1,10 +1,11 @@
-export default function setupAgency(){
+(()=>{
+if (!document.querySelector('#rf') || document.querySelector('#rf').dataset.ready) return
+document.querySelector('#rf').dataset.ready='true'
 const $=s=>document.querySelector('#rf '+s), all=s=>[...document.querySelectorAll('#rf '+s)]
 const menu=$('.menu'),nav=$('nav'),film=$('dialog'),video=$('video')
 function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'}
 menu.onclick=()=>toggle(!nav.classList.contains('open'))
-const closeNav=e=>{if(e.target.closest('a'))toggle(false)}
-$('header').addEventListener('click',closeNav)
+$('header').addEventListener('click',e=>{if(e.target.closest('a'))toggle(false)})
 $('.watch').onclick=()=>{film.showModal();video.currentTime=0;video.play().catch(()=>{})}
 $('.close').onclick=()=>film.close()
 film.onclick=e=>{if(e.target===film)film.close()}
@@ -59,5 +60,4 @@ $('form').onsubmit=async e=>{
  catch{status.textContent='Unable to submit. Please email matt@repflow.com.'}
  finally{btn.disabled=false}
 }
-return ()=>{ $('header')?.removeEventListener('click',closeNav);video.pause() }
-}
+})()

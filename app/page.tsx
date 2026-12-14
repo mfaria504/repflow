@@ -1,13 +1,18 @@
 "use client";
 
 import { useEffect } from "react";
-import setupAgency from "./setupAgency";
-import "./agency.css";
+
 
 export default function Home() {
-  useEffect(setupAgency, []);
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "/agency/setup.js";
+    document.body.appendChild(script);
+    return () => script.remove();
+  }, []);
   return (
 <div id="rf">
+<link rel="stylesheet" href="/agency/home.css" />
 <header id="top"><div className="wrap bar"><a href="#top"><img className="logo" src="/agency/mark.svg" alt="RepFlow" /></a>
 <nav id="links"><a href="#what">What we build</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQs</a></nav>
 <a className="btn black" href="#assessment">Talk to Matt</a>
