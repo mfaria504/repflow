@@ -2,28 +2,24 @@
 
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { Activity, GraduationCap, Hammer } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import SectionLabel from "@/components/SectionLabel";
 import { EXPO, POP } from "@/lib/motion";
 
 const CARDS = [
   {
-    icon: Hammer,
     kicker: "Ideas into tools",
     title: "Build",
     body: "We turn your team’s ideas into working tools: quote trackers, reports, integrations and custom apps. Each one is scoped and priced before we start, and built around the systems you already run.",
     tags: ["Tools", "Integrations", "Apps"],
   },
   {
-    icon: GraduationCap,
     kicker: "Tools into habits",
     title: "Train",
     body: "A tool only matters if your team uses it. We walk every person through what we build, leave short how-to guides behind, and stay on call until it’s simply how they work.",
     tags: ["Onboarding", "Guides", "Support"],
   },
   {
-    icon: Activity,
     kicker: "Always on",
     title: "Manage",
     body: "We keep everything running after launch. When your systems change, we update what we built. We keep the data clean, watch for problems, and send a monthly report on what’s working.",
@@ -93,23 +89,12 @@ export default function WhatWeDo() {
                 animate={show ? { opacity: 1, y: 0, rotateX: 0 } : { opacity: 0, y: 56, rotateX: 14 }}
                 transition={{ duration: 1.1, ease: EXPO, delay: 0.3 + i * 0.16 }}
               >
-                <div className="blueprint flex h-[216px] items-end px-7 pb-8 sm:px-9">
-                  <div className="relative flex flex-col gap-6">
-                    <motion.div
-                      className="flex h-14 w-14 items-center justify-center rounded-full bg-cobalt shadow-[0_0_0_8px_rgba(90,90,255,0.14),0_12px_28px_rgba(90,90,255,0.35)]"
-                      initial={reduced ? false : { scale: 0.4, opacity: 0 }}
-                      animate={show ? { scale: 1, opacity: 1 } : { scale: 0.4, opacity: 0 }}
-                      transition={{ ...POP, delay: 0.75 + i * 0.16 }}
-                    >
-                      <c.icon aria-hidden className="h-6 w-6 text-white" strokeWidth={2} />
-                    </motion.div>
-                    <div className="flex flex-col gap-2.5">
-                      <div className="label text-[12px] text-lilac">{c.kicker}</div>
-                      <h3 className="font-display text-[36px] font-bold tracking-[-0.03em] sm:text-[44px]">
-                        {c.title}
-                      </h3>
-                    </div>
-                  </div>
+                <div className="rf-illustration">
+                  <img loading="lazy" src={`/studio/${c.title.toLowerCase()}.webp`} width="840" height="840" alt="" />
+                </div>
+                <div className="px-7 pt-7 sm:px-9">
+                  <div className="label text-cobalt-ink">{c.kicker}</div>
+                  <h3 className="mt-3 font-display text-[42px] font-bold tracking-[-0.05em]">{c.title}</h3>
                 </div>
                 <div className="flex flex-1 flex-col gap-6 p-7 sm:p-9">
                   <p className="text-[17px] leading-relaxed text-body">{c.body}</p>

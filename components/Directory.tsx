@@ -10,7 +10,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { ArrowDown, ArrowRight } from "lucide-react";
-import Eye from "@/components/Eye";
+
 import Reveal from "@/components/Reveal";
 import SectionLabel from "@/components/SectionLabel";
 import { EXPO, POP } from "@/lib/motion";
@@ -286,16 +286,16 @@ export default function Directory({
 
   return (
     <>
-      <section id="top" className="blueprint overflow-clip">
+      <section id="top" className="blueprint overflow-clip rf-directory">
         <motion.div
           aria-hidden
-          className="pointer-events-none absolute -right-24 -top-24 w-[280px] sm:-right-[120px] sm:-top-[110px] sm:w-[400px] min-[1160px]:left-[calc(50%+180px)] min-[1160px]:right-auto min-[1160px]:-top-[120px] min-[1160px]:w-[560px]"
+          className="rf-directory-object"
           style={reduced ? undefined : { y: markY }}
           initial={reduced ? false : { opacity: 0, scale: 0.86 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.8, ease: EXPO, delay: 0.1 }}
         >
-          <Eye className="h-auto w-full" ringOpacity={0.82} reach={90} />
+          <img src={kind === "services" ? "/studio/build.webp" : "/studio/manage.webp"} alt="" width="840" height="840"/>
         </motion.div>
 
         <div className="wrap relative flex flex-col gap-8 pt-[clamp(152px,17vw,208px)]">
