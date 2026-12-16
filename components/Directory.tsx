@@ -1,5 +1,6 @@
 "use client";
 
+import StudioModel from "@/components/StudioModel";
 import { useQuietMotion } from "@/lib/useQuietMotion";
 
 import { useEffect, useRef, useState } from "react";
@@ -315,7 +316,7 @@ export default function Directory({
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.8, ease: EXPO, delay: 0.1 }}
         >
-          <img src={kind === "services" ? "/studio/build.webp" : "/studio/manage.webp"} alt="" width="840" height="840"/>
+          <StudioModel name={kind === "services" ? "build" : "manage"} />
         </motion.div>
 
         <div className="wrap relative flex flex-col gap-8 pt-[clamp(152px,17vw,208px)]">

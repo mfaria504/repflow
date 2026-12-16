@@ -401,7 +401,7 @@ header .cta{font-weight:600;box-shadow:inset 0 1px #ffffff45,0 4px 18px #4941ff2
 .rf-object{position:absolute;right:-1%;width:53%;top:calc(50% + 42px);transform:translateY(-50%);pointer-events:none}
 .rf-object:before{content:"";position:absolute;inset:15% 1% 6%;background:radial-gradient(ellipse,#6655fe80,#4d48f326 54%,transparent 73%);filter:blur(20px)}
 .rf-object:after{content:"";position:absolute;bottom:4%;width:59%;left:21%;height:8%;background:#020310;border-radius:50%;filter:blur(23px);opacity:.85;z-index:-1}
-.rf-object img{position:relative;width:100%;height:auto;animation:levitate 8s ease-in-out infinite}
+.rf-object .rf-model{position:relative;width:100%;height:auto;animation:levitate 8s ease-in-out infinite}
 .rf-traces{position:absolute;inset:0;width:100%;height:100%;overflow:visible;mask-image:linear-gradient(90deg,transparent 0%,black 13%,black 90%,transparent 122%)}
 .rf-pulse{stroke-width:2;stroke-linecap:round;stroke-dasharray:5 95;animation:pulse-line 6s linear infinite}
 @keyframes pulse-line{to{stroke-dashoffset:-100}}
@@ -425,8 +425,8 @@ body:has(.rf-cinema[open]){overflow:hidden}
 #what article,#who article,#worth .bg-safety,#field-report article{border-color:#191d3d13;box-shadow:0 2px 6px #11134205,0 15px 40px #15174a09}
 .rf-illustration{display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 53% 55%,#242358,#0b0d1b 75%);height:246px}
 .rf-illustration:before{mask-image:none;opacity:.55}
-.rf-illustration img{width:248px;height:248px;filter:drop-shadow(0 14px 15px #03031766);transition:transform .65s var(--ease-expo)}
-#what article:hover img{transform:translateY(-6px) rotate(-3deg) scale(1.06)}
+.rf-illustration .rf-model{width:248px;height:248px;filter:drop-shadow(0 14px 15px #03031766);transition:transform .65s var(--ease-expo)}
+#what article:hover .rf-model{transform:translateY(-6px) rotate(-3deg) scale(1.06)}
 .blueprint{background:radial-gradient(ellipse at 85% 12%,#1d1d48,transparent 65%),#090b15}
 .blueprint:before{opacity:.56}
 #builders .text-cobalt,#assessment .text-cobalt,.rf-directory .text-cobalt{color:#9894ff}
@@ -486,7 +486,7 @@ body:has(.rf-cinema[open]){overflow:hidden}
  .rf-overline{letter-spacing:0}
 }
 @media(max-height:520px){.rf-cinema button{top:8px;right:8px;z-index:1}}
-@media(prefers-reduced-motion:reduce){.rf-belt,.rf-object img,.rf-pulse{animation:none}}
+@media(prefers-reduced-motion:reduce){.rf-belt,.rf-object .rf-model,.rf-pulse{animation:none}}
 
 /* The header and directory index share one offset, including on rotation. */
 :root { --nav-height:82px; scroll-padding-top:calc(var(--nav-height) + 16px) }
@@ -517,7 +517,7 @@ html:has(.rf-menu),html:has(.rf-cinema[open]) { overflow:hidden }
   .rf-subnav ul { display:none }
   .rf-entry { scroll-margin-top:44px }
   .rf-entry .truncate { white-space:normal; overflow-wrap:anywhere }
-  .rf-object img,.rf-pulse,.ripple,.caret,.rf-belt,.animate-marquee-slow { animation:none }
+  .rf-object .rf-model,.rf-pulse,.ripple,.caret,.rf-belt,.animate-marquee-slow { animation:none }
   .rf-pulse,.ripple { display:none }
   .rf-orb { outline:1px solid #5a5aff33; outline-offset:25px }
   .rf-orb>span { display:none }
@@ -531,8 +531,8 @@ html:has(.rf-menu),html:has(.rf-cinema[open]) { overflow:hidden }
   #pricing dl>div, #assessment h2,.rf-entry li {
     opacity:1!important; transform:none!important; filter:none!important; clip-path:none!important
   }
-  .lift:hover,#what article:hover img,.cta:hover { transform:none }
-  .rf-illustration img { filter:none }
+  .lift:hover,#what article:hover .rf-model,.cta:hover { transform:none }
+  .rf-illustration .rf-model { filter:none }
   .marquee-mask { mask-image:none; -webkit-mask-image:none; overflow:visible }
   .rf-belt,.rf-belt>div,.rf-belt span { width:auto; min-width:0 }
   .rf-belt>div[aria-hidden=true],.rf-requests [aria-hidden=true],.rf-requests svg { display:none }
@@ -591,4 +591,10 @@ html:has(.rf-menu),html:has(.rf-cinema[open]) { overflow:hidden }
   #why .rounded-\[28px\] { padding-inline:20px }
   .rf-actions { row-gap:12px }
   .rf-menu .cta { font-size:16px; padding-inline:15px }
+}
+
+.rf-model { display:block; position:relative; width:100%; aspect-ratio:1 }
+.rf-model img { position:absolute; inset:0; width:100%; height:auto }
+@media (prefers-reduced-motion:reduce) {
+  .rf-model img { animation:none }
 }
