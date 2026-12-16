@@ -1,5 +1,6 @@
 "use client";
 
+import StudioModel from "@/components/StudioModel";
 import { useQuietMotion } from "@/lib/useQuietMotion";
 
 import { useRef } from "react";
@@ -12,18 +13,21 @@ const CARDS = [
   {
     kicker: "Ideas into tools",
     title: "Build",
+    model: "build" as const,
     body: "We turn your team’s ideas into working tools: quote trackers, reports, integrations and custom apps. Each one is scoped and priced before we start, and built around the systems you already run.",
     tags: ["Tools", "Integrations", "Apps"],
   },
   {
     kicker: "Tools into habits",
     title: "Train",
+    model: "train" as const,
     body: "A tool only matters if your team uses it. We walk every person through what we build, leave short how-to guides behind, and stay on call until it’s simply how they work.",
     tags: ["Onboarding", "Guides", "Support"],
   },
   {
     kicker: "Always on",
     title: "Manage",
+    model: "manage" as const,
     body: "We keep everything running after launch. When your systems change, we update what we built. We keep the data clean, watch for problems, and send a monthly report on what’s working.",
     tags: ["Updates", "Data", "Reporting"],
   },
@@ -92,7 +96,7 @@ export default function WhatWeDo() {
                 transition={{ duration: 1.1, ease: EXPO, delay: 0.3 + i * 0.16 }}
               >
                 <div className="rf-illustration">
-                  <img loading="lazy" src={`/studio/${c.title.toLowerCase()}.webp`} width="840" height="840" alt="" />
+                  <StudioModel name={c.model} />
                 </div>
                 <div className="px-7 pt-7 sm:px-9">
                   <div className="label text-cobalt-ink">{c.kicker}</div>

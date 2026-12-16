@@ -1,5 +1,6 @@
 "use client";
 
+import StudioModel from "@/components/StudioModel";
 import { useRef } from "react";
 import { ArrowRight, Play, X, FileText, Users, Mail, Table2, Factory, Layers, Calculator, BookOpen, ChartColumn, Ruler } from "lucide-react";
 
@@ -51,7 +52,7 @@ export default function Hero() {
         </div>
         <div className="rf-object" aria-hidden="true">
           <Traces/>
-          <img src="/studio/hero.webp" alt="" width="1600" height="1600" fetchPriority="high"/>
+          <StudioModel name="hero" />
         </div>
       </div>
       <div className="rf-systems">
