@@ -47,7 +47,7 @@ export default function Hero() {
           <p>Have an idea that would make your team’s work easier? We build it, connect it to the systems you already run, and keep it working.</p>
           <div className="rf-actions">
             <a href="#assessment" className="cta">Tell us your first “I wish” <ArrowRight aria-hidden size={19}/></a>
-            <button onClick={watch}><span><Play fill="currentColor" size={15}/></span> Watch film <small>0:40</small></button>
+            <button onClick={watch}><span><Play fill="currentColor" size={15}/></span> Watch film <small>0:31</small></button>
           </div>
         </div>
         <div className="rf-object" aria-hidden="true">
@@ -65,11 +65,13 @@ export default function Hero() {
           </div>
         </div>
       </div>
-      <dialog ref={dialog} className="rf-cinema" aria-label="RepFlow in 40 seconds"
+      <dialog ref={dialog} className="rf-cinema" aria-label="RepFlow in 31 seconds"
         onClick={e=>{if(e.target===dialog.current)dialog.current?.close()}}
         onClose={()=>video.current?.pause()}>
         <button aria-label="Close film" onClick={()=>dialog.current?.close()}><X/></button>
-        <video controls playsInline preload="none" ref={video} src="/studio/behind-the-scenes.mp4"/>
+        <video controls playsInline preload="none" ref={video} src="/studio/repflow-explainer.mp4">
+          <track kind="captions" src="/studio/repflow-explainer.vtt" srcLang="en" label="English" />
+        </video>
       </dialog>
     </section>
   );
